@@ -1,0 +1,16 @@
+services:
+  codexus-pos:
+    build: .
+    image: codexus/pos:latest
+    container_name: codexus-pos
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-please_change_this_secret}
+      SEED_DEMO: ${SEED_DEMO:-true}
+    volumes:
+      - pos-data:/data
+
+volumes:
+  pos-data:
